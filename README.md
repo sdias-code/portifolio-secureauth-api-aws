@@ -96,6 +96,13 @@ Pipeline configurada com GitHub Actions:
 
 ---
 
+## 🔐 HTTPS & Reverse Proxy
+
+- Nginx como reverse proxy
+- SSL automático com Let's Encrypt
+- Renovação automática de certificados
+
+---
 
 ## 📁 Estrutura do Projeto
 
@@ -189,13 +196,18 @@ docker-compose up -d --build
 
 ---
 
-## 📦 Deploy
+## ☁️ Deploy na AWS
 
-Para produção:
+A aplicação está disponível em:
 
-- Utilizar variáveis de ambiente seguras (secrets)
-- Configurar HTTPS (Nginx ou reverse proxy)
-- Ajustar parâmetros de segurança (Rate limit, logs, etc.)
+👉 http://SEU-IP-OU-DOMINIO
+
+### Infraestrutura
+
+- AWS EC2
+- Docker Compose
+- PostgreSQL
+- CI/CD com GitHub Actions
 
 ---
 
