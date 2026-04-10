@@ -1,20 +1,6 @@
 version: "3.9"
 
 services:
-  postgres:
-    image: postgres:16
-    container_name: secureauth-db
-    restart: always
-    environment:
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_DB: ${POSTGRES_DB}
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-
-    networks:
-      app-network:      
-
   api:
     image: sdiascode/secureauth:latest
     container_name: secureauth-api
@@ -30,14 +16,17 @@ services:
 
       ConnectionStrings__PostgresConnection: ${ConnectionStrings__PostgresConnection}
 
-    depends_on:
-      - postgres
-
     networks:
-      app-network:      
+      - app-network
 
     volumes:
       - data-protection:/root/.aspnet/DataProtection-Keys
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
 
   nginx:
     image: nginx:latest
@@ -51,11 +40,12 @@ services:
       - certbot-etc:/etc/letsencrypt
       - certbot-var:/var/lib/letsencrypt
       - webroot:/var/www/certbot
+
     depends_on:
       - api
 
     networks:
-      app-network:
+      - app-network
 
   certbot:
     image: certbot/certbot
@@ -73,20 +63,13 @@ services:
       done;"
 
     networks:
-      app-network:
-
-healthcheck:
-  test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
-  interval: 30s
-  timeout: 10s
-  retries: 3      
+      - app-network
 
 volumes:
-  pgdata:
   data-protection:
   certbot-etc:
   certbot-var:
   webroot:
 
 networks:
-  app-network:  
+  app-network:
