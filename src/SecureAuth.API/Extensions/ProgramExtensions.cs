@@ -18,6 +18,31 @@ public static class ProgramExtensions
                 Version = "v1",
                 Description = "API de autenticação com JWT + Refresh Token | Docker-ready"
             });
+
+            c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+            {
+                Name = "Authorization",
+                Type = SecuritySchemeType.Http,
+                Scheme = "bearer",
+                BearerFormat = "JWT",
+                In = ParameterLocation.Header,
+                Description = "Digite: Bearer {seu token}"
+            });
+
+            c.AddSecurityRequirement(new OpenApiSecurityRequirement
+                {
+                    {
+                        new OpenApiSecurityScheme
+                        {
+                            Reference = new OpenApiReference
+                            {
+                                Type = ReferenceType.SecurityScheme,
+                                Id = "Bearer"
+                            }
+                        },
+                        Array.Empty<string>()
+                    }
+            });
         });
     }
 
@@ -52,7 +77,7 @@ public static class ProgramExtensions
         {
             app.UseHttpsRedirection();
         }
-        
+
         app.UseRateLimiter();
     }
 

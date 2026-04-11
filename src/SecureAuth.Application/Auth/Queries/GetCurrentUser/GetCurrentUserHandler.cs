@@ -5,7 +5,7 @@ using SecureAuth.Application.Auth.DTOs;
 
 namespace SecureAuth.Application.Auth.Queries.GetCurrentUser
 {
-    public class GetCurrentUserHandler : IRequestHandler<GetCurrentUserQuery, UserResponse>
+    public class GetCurrentUserHandler : IRequestHandler<GetCurrentUserQuery, MeResponse>
     {
         private readonly IApplicationDbContext _context;
         private readonly ICurrentUserService _currentUser;
@@ -18,14 +18,13 @@ namespace SecureAuth.Application.Auth.Queries.GetCurrentUser
             _currentUser = currentUser;
         }
 
-        public async Task<UserResponse> Handle(GetCurrentUserQuery request, CancellationToken cancellationToken)
+        public async Task<MeResponse> Handle(GetCurrentUserQuery request, CancellationToken cancellationToken)
         {
             var user = await _context.Users
                 .AsNoTracking()
                 .Where(x => x.Id == _currentUser.UserId)
-                .Select(x => new UserResponse
-                {
-                    Id = x.Id,
+                .Select(x => new MeResponse
+                {                    
                     Email = x.Email
                 })
                 .FirstOrDefaultAsync(cancellationToken);

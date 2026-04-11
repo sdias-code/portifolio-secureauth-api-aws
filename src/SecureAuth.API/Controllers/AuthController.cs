@@ -26,9 +26,14 @@ public class AuthController : ControllerBase
     // 🔹 Consulta do usuário atual
     [Authorize]
     [HttpGet("me")]
+    [Produces("application/json")]
+    [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(typeof(MeResponse), StatusCodes.Status200OK)]
+
     public async Task<IActionResult> Me()
     {
-        var result = await _mediator.Send(new GetCurrentUserQuery());
+        var result = await _mediator.Send(new GetCurrentUserQuery());       
+
         return Ok(result);
     }
 

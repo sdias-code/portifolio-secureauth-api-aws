@@ -2,6 +2,11 @@ using SecureAuth.API.Configurations;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var rootPath = Path.GetFullPath(Path.Combine(Directory.GetCurrentDirectory(), "..", ".."));
+var envPath = Path.Combine(rootPath, ".env.dev");
+
+DotNetEnv.Env.Load(envPath);
+
 // 🔹 Configurações e serviços
 builder.Configuration.AddEnvironmentVariables();
 builder.AddLoggingConfig();

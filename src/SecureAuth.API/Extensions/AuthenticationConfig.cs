@@ -53,6 +53,33 @@ public static class AuthenticationConfig
                     {
                         Console.WriteLine($"❌ JWT Auth failed: {context.Exception.Message}");
                         return Task.CompletedTask;
+                    },
+
+                    OnChallenge = context =>
+                    {
+                        // ❗ Só executa se ainda não foi tratado
+                        if (!context.Response.HasStarted)
+                        {
+                            context.HandleResponse();
+
+                            context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+                            context.Response.ContentType = "application/json";
+
+                            var response = new
+                            {
+                                type = "https://httpstatuses.com/401",
+                                title = "Unauthorized",
+                                status = 401,
+                                detail = "Token inválido ou ausente",
+                                traceId = context.HttpContext.TraceIdentifier
+                            };
+
+                            return context.Response.WriteAsync(
+                                System.Text.Json.JsonSerializer.Serialize(response)
+                            );
+                        }
+
+                        return Task.CompletedTask;
                     }
                 };
             });
