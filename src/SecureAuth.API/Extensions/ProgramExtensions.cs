@@ -22,7 +22,7 @@ public static class ProgramExtensions
                 Contact = new OpenApiContact
                 {
                     Name = "Silvio Dias",
-                    Email = "seu-email@exemplo.com"
+                    Email = "silviodias.ms@gmail.com"
                 }
             });
 
