@@ -48,15 +48,12 @@ public static class ProgramExtensions
 
     public static void UseSwaggerSetup(this WebApplication app)
     {
-        if (app.Environment.IsDevelopment())
+        app.UseSwagger();
+        app.UseSwaggerUI(c =>
         {
-            app.UseSwagger();
-            app.UseSwaggerUI(c =>
-            {
-                c.SwaggerEndpoint("/swagger/v1/swagger.json", "SecureAuth API V1");
-                c.RoutePrefix = string.Empty;
-            });
-        }
+            c.SwaggerEndpoint("/swagger/v1/swagger.json", "SecureAuth API V1");
+            c.RoutePrefix = string.Empty;
+        });
     }
 
     // 🔹 JWT Options
