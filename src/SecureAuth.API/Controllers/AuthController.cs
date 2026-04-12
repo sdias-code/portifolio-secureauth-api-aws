@@ -25,6 +25,7 @@ public class AuthController : ControllerBase
 
     // 🔹 Consulta do usuário atual
     [Authorize]
+    [EnableRateLimiting("me")]
     [HttpGet("me")]
     [Produces("application/json")]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status401Unauthorized)]
@@ -38,15 +39,13 @@ public class AuthController : ControllerBase
     }
 
     // 🔹 Registro de novo usuário
+    [EnableRateLimiting("register")]
     [HttpPost("register")]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Register([FromBody] RegisterRequest request)
     {
-        //if (RegisterHelper.IsProduction())
-        //{
-        //    return NotFound();
-        //}
+       
         var correlationId = HttpContext.TraceIdentifier;
 
         _logger.LogInformation(
@@ -65,7 +64,7 @@ public class AuthController : ControllerBase
     }
 
     // 🔹 Login
-    [EnableRateLimiting("fixed")]
+    [EnableRateLimiting("login")]
     [HttpPost("login")]
     public async Task<IActionResult> Login([FromBody] LoginRequest request)
     {
@@ -87,7 +86,7 @@ public class AuthController : ControllerBase
     }
 
     // 🔹 Refresh Token
-    [EnableRateLimiting("fixed")]
+    [EnableRateLimiting("refresh")]
     [HttpPost("refresh")]
     public async Task<IActionResult> Refresh([FromBody] RefreshTokenRequest request)
     {
@@ -103,6 +102,7 @@ public class AuthController : ControllerBase
     }
 
     // 🔹 Logout
+    [EnableRateLimiting("logout")]
     [HttpPost("logout")]
     public async Task<IActionResult> Logout([FromBody] LogoutRequest request)
     {

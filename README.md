@@ -3,181 +3,51 @@
 ![.NET](https://img.shields.io/badge/.NET-8-blue)
 ![Docker](https://img.shields.io/badge/Docker-Ready-blue)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-blue)
+![AWS](https://img.shields.io/badge/AWS-Production-orange)
+![CI/CD](https://img.shields.io/badge/CI/CD-Automated-success)
 ![License](https://img.shields.io/badge/License-MIT-green)
-![CI](https://github.com/sdias-code/portfolio-SecureAuth-local-docker/actions/workflows/ci.yml/badge.svg)
-
-## 💼 Disponível para freelas
-
-Este projeto demonstra minha capacidade em construir APIs seguras, escaláveis e prontas para produção.
 
 ---
 
-> API de autenticação moderna com JWT + Refresh Token, construída com .NET 8, Clean Architecture e preparada para produção com Docker e CI/CD.
+## 💼 Disponível para Freelance & Contratação
+
+Desenvolvedor backend especializado em:
+
+- APIs seguras com .NET
+- Deploy em cloud (AWS)
+- CI/CD automatizado
+- Arquitetura escalável
+
+👉 Este projeto representa um ambiente **real de produção**, não apenas estudo.
 
 ---
 
-## 🎯 Objetivo
+## 🌐 Acessos em Produção
 
-Demonstrar domínio em desenvolvimento backend com .NET, aplicando:
+A aplicação está disponível publicamente na AWS:
 
-- Arquitetura limpa (Clean Architecture)
-- Autenticação segura com JWT + Refresh Token
-- Testes automatizados com banco real
-- Containerização com Docker
-- Pipeline CI/CD com GitHub Actions
----
+- 🔗 **API Base**  
+  https://auth.sdiascode.com.br/
 
-## 💡 Sobre o Projeto
+- 📄 **Swagger (testes interativos)**  
+  https://auth.sdiascode.com.br/swagger
 
-A SecureAuth API é uma solução completa de autenticação, projetada com foco em:
-
-Funcionalidades
-- ✔ Registro de usuário
-- ✔ Login com geração de JWT
-- ✔ Refresh Token seguro (com rotação)
-- ✔ Logout individual ou global
-- ✔ Endpoint protegido (/me)
-- ✔ Rate limiting em endpoints críticos
+- 📚 **Documentação (ReDoc - versão amigável)**  
+  https://auth.sdiascode.com.br/docs
 
 ---
 
-## 🧠 Arquitetura
+### 💡 Dica
 
-O projeto segue **Clean Architecture + CQRS**, utilizando MediatR para desacoplamento:
-
-```text
-Controller → IMediator → Command/Query → Handler → Repository
-```
-
-### Benefícios
-
-* Baixo acoplamento
-* Alta testabilidade
-* Separação clara de responsabilidades
-* Facilidade de manutenção
+- Utilize o Swagger para testar os endpoints diretamente no navegador  
+- Utilize o ReDoc para uma visualização mais organizada e amigável da documentação  
 
 ---
 
-## 🛠 Tecnologias
-
-* .NET 8 LTS
-* C# 12
-* Entity Framework Core
-* PostgreSQL 16
-* Docker + Docker Compose
-* MediatR (CQRS)
-* Serilog (logging estruturado)
-* Swagger / OpenAPI
-* Rate Limiting (ASP.NET Core)
-
----
-
-## 🧪 Testes
-
-O projeto possui testes automatizados com foco em cenários reais:
-
-- ✔ Testes de integração com PostgreSQL real
-- ✔ Uso de Testcontainers (ambiente isolado)
-- ✔ Validação completa do fluxo de autenticação
-- ✔ Executados automaticamente via CI/CD
-
-dotnet test
-
----
-
-## 🔄 CI/CD
-
-Pipeline configurada com GitHub Actions:
-
-- Build da aplicação
-- Execução de testes automatizados
-- Validação do ambiente Docker
-- Pronto para deploy contínuo
-
----
-
-## 🔐 HTTPS & Reverse Proxy
-
-- Nginx como reverse proxy
-- SSL automático com Let's Encrypt
-- Renovação automática de certificados
-
----
-
-## 📁 Estrutura do Projeto
-
-```bash
-project-root
-├── docker-compose.yml
-├── Dockerfile
-├── .env
-├── src
-│   ├── SecureAuth.API
-│   ├── SecureAuth.Application
-│   ├── SecureAuth.Domain
-│   └── SecureAuth.Infrastructure
-├── tests
-│   ├── SecureAuth.UnitTests
-│   └── SecureAuth.IntegrationTests
-```
-
----
-
-## ⚙ Configuração do `.env`
-
-Crie um arquivo `.env` na raiz:
-
-```env
-POSTGRES_USER=postgres
-POSTGRES_PASSWORD=postgres
-POSTGRES_DB=secureauth
-
-PGADMIN_EMAIL=demo@example.com
-PGADMIN_PASSWORD=secret
-
-JWT__KEY=your_secret_key_here
-JWT__ISSUER=SecureAuth
-JWT__AUDIENCE=SecureAuthUsers
-JWT__EXPIRATIONMINUTES=60
-
-ConnectionStrings__PostgresConnection=Host=postgres;Port=5432;Database=secureauth;Username=postgres;Password=postgres
-```
-
-### Usar `.env.dev`
- - Para debugar api local (desenvolvimento) sem docker, subir apenas postgres e pgadmin
- Subir banco de dados:
- 
- ```bash
- docker compose -f docker-compose.dev.yml up -d postgres pgadmin
- ```
-
- Executar api:
-  ```bash
- dotnet run
-```
-
----
-
-## 🐳 Rodando Docker: api, postgres, pgadmin
-
-### Subir o ambiente completo
-
-```bash
-docker compose -f docker-compose.dev.yml up -d
-```
-
-### Acessos
-
-* API: http://localhost:5000
-* Swagger: http://localhost:5000
-* PGAdmin: http://localhost:5050
-
----
-
-## 📌 Endpoints
+## 📌 Endpoints principais
 
 | Método | Rota               | Descrição           |
-| ------ | ------------------ | ------------------- |
+|--------|--------------------|--------------------|
 | POST   | /api/auth/register | Cadastro            |
 | POST   | /api/auth/login    | Login               |
 | POST   | /api/auth/refresh  | Refresh Token       |
@@ -186,44 +56,171 @@ docker compose -f docker-compose.dev.yml up -d
 
 ---
 
-## 🔐 Fluxo de Autenticação
+## 🔐 Fluxo de autenticação
 
-1. Register → cria usuário
-2. Login → retorna JWT + RefreshToken
-3. Refresh → gera novo JWT
-4. Logout → revoga token
-
-✔ Não é necessário enviar `userId` no refresh
-✔ Refresh Token armazenado de forma segura (hash)
+1. Register  
+2. Login → JWT + Refresh Token  
+3. Refresh → novo JWT  
+4. Logout  
 
 ---
 
-## 📝 Observações Técnicas
+### 🔐 Autenticação
 
-* Refresh Token com rotação segura
-* Validação completa de JWT (issuer, audience, lifetime)
-* Logging estruturado com Serilog
-* Rate limiting configurado
-* Persistência de Data Protection via volume Docker
-* Pronto para uso em ambientes reais
+Para acessar endpoints protegidos:
+
+1. Crie um usuário em `/api/auth/register`
+2. Realize o login em `/api/auth/login`
+3. Copie o token JWT retornado
+4. Acesse o Swagger: https://auth.sdiascode.com.br/swagger
+5. Clique em **Authorize**
+6. Informe: Bearer {seu_token}
+7. Agora você pode testar endpoints protegidos como:
+- `GET /api/auth/me`
 
 ---
 
-## ☁️ Deploy na AWS
+## 📌 Sobre o Projeto
 
-A aplicação está disponível em:
+API de autenticação moderna com:
 
-👉 http://SEU-IP-OU-DOMINIO
+- JWT + Refresh Token (com rotação segura)
+- Clean Architecture + CQRS
+- Deploy automatizado com CI/CD
+- Infraestrutura real na AWS
 
-### Infraestrutura
+---
 
-- AWS EC2
-- Docker Compose
+## 🎯 Objetivo
+
+Demonstrar capacidade de desenvolver e entregar uma API completa:
+
+- ✔ Do desenvolvimento ao deploy
+- ✔ Infraestrutura em nuvem
+- ✔ Segurança e boas práticas
+- ✔ Pipeline automatizado
+
+---
+
+## 🧠 Arquitetura
+
+Clean Architecture + CQRS com MediatR:
+
+Controller → IMediator → Command/Query → Handler → Repository
+
+### Benefícios
+
+- Baixo acoplamento  
+- Alta testabilidade  
+- Manutenção facilitada  
+- Escalabilidade  
+
+---
+
+## 🛠 Tecnologias
+
+- .NET 8 (LTS)
+- C# 12
+- Entity Framework Core
 - PostgreSQL
-- CI/CD com GitHub Actions
+- Docker / Docker Compose
+- MediatR (CQRS)
+- Serilog
+- Swagger / OpenAPI
+- Rate Limiting
+
+---
+
+## ☁️ Infraestrutura (Produção Real)
+
+- AWS EC2 (host da aplicação)
+- AWS RDS PostgreSQL (banco gerenciado)
+- NGINX (reverse proxy)
+- HTTPS com Let's Encrypt
+- Docker para isolamento
+- GitHub Actions (CI/CD)
+
+---
+
+## 🔄 CI/CD (Automatizado)
+
+Pipeline completo com GitHub Actions:
+
+- Build da aplicação
+- Execução de testes
+- Build de imagem Docker
+- Push para Docker Hub
+- Deploy automático na EC2 via SSH
+
+👉 Cada push na branch `main` gera deploy automático em produção
+
+---
+
+## 🔐 Segurança
+
+- JWT com validação completa
+- Refresh Token com rotação e hash
+- Rate limiting
+- HTTPS obrigatório
+- Variáveis sensíveis via environment
+
+---
+
+## 🧪 Testes
+
+- Testes de integração com PostgreSQL real
+- Testcontainers (ambiente isolado)
+- Execução automática via CI
+
+---
+
+## 🐳 Rodando localmente
+
+### 🔹 Com Docker
+
+Execute:
+
+    docker compose -f docker-compose.dev.yml up -d
+
+Acessos:
+
+- API: http://localhost:5000
+- Swagger: http://localhost:5000
+- PGAdmin: http://localhost:5050
+
+---
+
+### 🔹 Sem Docker (modo desenvolvimento)
+
+Execute:
+
+    dotnet run
+
+Acessos:
+
+- HTTP: http://localhost:5280
+- HTTPS: https://localhost:7216
+
+---
+
+## 📦 Diferenciais deste projeto
+
+✔ Deploy real em produção (AWS)  
+✔ CI/CD completo automatizado  
+✔ Uso de banco gerenciado (RDS)  
+✔ Arquitetura profissional (Clean + CQRS)  
+✔ Segurança aplicada (JWT + Rate Limit)  
+
+---
+
+## 📬 Contato
+
+📧 silviodias.ms@gmail.com
+💼 LinkedIn: https://linkedin.com/in/sdias2026
+💻 GitHub: https://github.com/sdias-code  
 
 ---
 
 ## 📚 Licença
 
-MIT License © Silvio Dias Ferreira
+MIT © Silvio Dias Ferreira
