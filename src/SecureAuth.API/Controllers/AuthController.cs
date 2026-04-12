@@ -43,10 +43,10 @@ public class AuthController : ControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Register([FromBody] RegisterRequest request)
     {
-        if (RegisterHelper.IsProduction())
-        {
-            return NotFound();
-        }
+        //if (RegisterHelper.IsProduction())
+        //{
+        //    return NotFound();
+        //}
         var correlationId = HttpContext.TraceIdentifier;
 
         _logger.LogInformation(
