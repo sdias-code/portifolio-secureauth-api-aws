@@ -63,7 +63,7 @@ public static class ProgramExtensions
             c.RoutePrefix = "swagger";
 
             // 🔥 melhorias UX
-            c.DocExpansion(Swashbuckle.AspNetCore.SwaggerUI.DocExpansion.None);
+            c.DocExpansion(Swashbuckle.AspNetCore.SwaggerUI.DocExpansion.List);
             c.DisplayRequestDuration();
         });
 
