@@ -143,14 +143,27 @@ JWT__EXPIRATIONMINUTES=60
 ConnectionStrings__PostgresConnection=Host=postgres;Port=5432;Database=secureauth;Username=postgres;Password=postgres
 ```
 
+### Usar `.env.dev`
+ - Para debugar api local (desenvolvimento) sem docker, subir apenas postgres e pgadmin
+ Subir banco de dados:
+ 
+ ```bash
+ docker compose -f docker-compose.dev.yml up -d postgres pgadmin
+ ```
+
+ Executar api:
+  ```bash
+ dotnet run
+```
+
 ---
 
-## 🐳 Rodando com Docker
+## 🐳 Rodando Docker: api, postgres, pgadmin
 
 ### Subir o ambiente completo
 
 ```bash
-docker-compose up -d --build
+docker compose -f docker-compose.dev.yml up -d
 ```
 
 ### Acessos
