@@ -11,7 +11,7 @@
 
 ## 💼 Available for Freelance & Contract Roles
 
-Backend Software Engineer specialized in:
+Mid-Level Backend Software Engineer specialized in:
 - High-security RESTful APIs with .NET
 - Cloud Deployment & Architecture (AWS)
 - Automated DevOps & CI/CD Pipelines
