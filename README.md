@@ -9,218 +9,207 @@
 
 ---
 
-## 💼 Disponível para Freelance & Contratação
+## 💼 Available for Freelance & Contract Roles
 
-Desenvolvedor backend especializado em:
+Backend Software Engineer specialized in:
+- High-security RESTful APIs with .NET
+- Cloud Deployment & Architecture (AWS)
+- Automated DevOps & CI/CD Pipelines
+- Scalable Enterprise Patterns
 
-- APIs seguras com .NET
-- Deploy em cloud (AWS)
-- CI/CD automatizado
-- Arquitetura escalável
-
-👉 Este projeto representa um ambiente **real de produção**, não apenas estudo.
+👉 **Note:** This project represents a **live, production-ready environment** hosted in the cloud, demonstrating real-world software engineering practices rather than just a local study guide.
 
 ---
 
-## 🌐 Acessos em Produção
+## 🌐 Production Environment Access
 
-A aplicação está disponível publicamente na AWS:
+The application is fully live and publicly accessible via AWS infrastructure:
 
-- 🔗 **API Base**  
+- 🔗 **Base API URL**  
   https://auth.sdiascode.com.br/
 
-- 📄 **Swagger (testes interativos)**  
+- 📄 **Interactive Swagger UI (Endpoints Testing)**  
   https://auth.sdiascode.com.br/swagger
 
-- 📚 **Documentação (ReDoc - versão amigável)**  
+- 📚 **ReDoc Documentation (Developer-Friendly View)**  
   https://auth.sdiascode.com.br/docs
 
 ---
 
-### 💡 Dica
+### 💡 Quick Tips
 
-- Utilize o Swagger para testar os endpoints diretamente no navegador  
-- Utilize o ReDoc para uma visualização mais organizada e amigável da documentação  
-
----
-
-## 📌 Endpoints principais
-
-| Método | Rota               | Descrição           |
-|--------|--------------------|--------------------|
-| POST   | /api/auth/register | Cadastro            |
-| POST   | /api/auth/login    | Login               |
-| POST   | /api/auth/refresh  | Refresh Token       |
-| POST   | /api/auth/logout   | Logout              |
-| GET    | /api/auth/me       | Usuário autenticado |
+- Use the **Swagger UI** link to interactively execute and test API endpoints directly inside your browser.  
+- Use the **ReDoc** interface for a cleaner, highly organized, and documentation-focused technical view.  
 
 ---
 
-## 🔐 Fluxo de autenticação
+## 📌 Core Endpoints
 
-1. Register  
-2. Login → JWT + Refresh Token  
-3. Refresh → novo JWT  
-4. Logout  
-
----
-
-### 🔐 Autenticação
-
-Para acessar endpoints protegidos:
-
-1. Crie um usuário em `/api/auth/register`
-2. Realize o login em `/api/auth/login`
-3. Copie o token JWT retornado
-4. Acesse o Swagger: https://auth.sdiascode.com.br/swagger
-5. Clique em **Authorize**
-6. Informe: Bearer {seu_token}
-7. Agora você pode testar endpoints protegidos como:
-- `GET /api/auth/me`
+| HTTP Method | Route              | Description                  |
+|-------------|--------------------|------------------------------|
+| POST        | `/api/auth/register` | User Registration            |
+| POST        | `/api/auth/login`    | Authentication / Sign In     |
+| POST        | `/api/auth/refresh`  | Token Lifecycle Renewal      |
+| POST        | `/api/auth/logout`   | Session Invalidation         |
+| GET         | `/api/auth/me`       | Authenticated User Profile   |
 
 ---
 
-## 📌 Sobre o Projeto
+## 🔐 Authentication Lifecycle Flow
 
-API de autenticação moderna com:
-
-- JWT + Refresh Token (com rotação segura)
-- Clean Architecture + CQRS
-- Deploy automatizado com CI/CD
-- Infraestrutura real na AWS
+1. **Register:** Create user account.  
+2. **Login:** Validate credentials → Returns short-lived JWT Access Token + secure Refresh Token.  
+3. **Refresh:** Swap valid refresh token → Returns a new cryptographically signed JWT.  
+4. **Logout:** Explicitly invalidate current user session tokens.  
 
 ---
 
-## 🎯 Objetivo
+### 🔑 Testing Protected Endpoints
 
-Demonstrar capacidade de desenvolver e entregar uma API completa:
+To test authorized endpoints locally or via live Swagger:
 
-- ✔ Do desenvolvimento ao deploy
-- ✔ Infraestrutura em nuvem
-- ✔ Segurança e boas práticas
-- ✔ Pipeline automatizado
-
----
-
-## 🧠 Arquitetura
-
-Clean Architecture + CQRS com MediatR:
-
-Controller → IMediator → Command/Query → Handler → Repository
-
-### Benefícios
-
-- Baixo acoplamento  
-- Alta testabilidade  
-- Manutenção facilitada  
-- Escalabilidade  
+1. Create a fresh user account using `POST /api/auth/register`.
+2. Authenticate the account using `POST /api/auth/login`.
+3. Copy the encrypted `AccessToken` string returned in the JSON payload.
+4. Navigate to the live Swagger documentation: https://sdiascode.com.brswagger.
+5. Click the top-right **Authorize** button.
+6. Input the authentication value using the format: `Bearer {your_token_here}`.
+7. Click authorized and you can now test protected operations, such as: `GET /api/auth/me`.
 
 ---
 
-## 🛠 Tecnologias
+## 📌 Project Overview
 
-- .NET 8 (LTS)
-- C# 12
-- Entity Framework Core
-- PostgreSQL
-- Docker / Docker Compose
-- MediatR (CQRS)
-- Serilog
-- Swagger / OpenAPI
-- Rate Limiting
+Modern Identity and Access Management (IAM) Web API incorporating:
+- Fully secure **JWT + Refresh Token** lifecycle featuring automated **Token Rotation**.
+- Robust **Clean Architecture** combined with the **CQRS** pattern.
+- Automated distribution via industry-grade CI/CD pipelines.
+- Real production hardware and database provisioning in cloud infrastructure (AWS).
 
 ---
 
-## ☁️ Infraestrutura (Produção Real)
+## 🎯 Project Goal
 
-- AWS EC2 (host da aplicação)
-- AWS RDS PostgreSQL (banco gerenciado)
-- NGINX (reverse proxy)
-- HTTPS com Let's Encrypt
-- Docker para isolamento
-- GitHub Actions (CI/CD)
+The primary goal of this repository is to demonstrate an end-to-end capability of engineering and delivering a complete software product:
+- ✔ Comprehensive backend application architecture.
+- ✔ Automated production deployment and remote cloud server configuration.
+- ✔ Industrial security standards and data persistence best practices.
+- ✔ Seamless continuous integration infrastructure.
 
----
+## 🧠 Software Architecture
 
-## 🔄 CI/CD (Automatizado)
+Built using **Clean Architecture** principles coupled with the **CQRS** pattern powered by **MediatR**.
 
-Pipeline completo com GitHub Actions:
+Controller ──> IMediator ──> Command/Query ──> Handler ──> Repository ──> Database
 
-- Build da aplicação
-- Execução de testes
-- Build de imagem Docker
-- Push para Docker Hub
-- Deploy automático na EC2 via SSH
-
-👉 Cada push na branch `main` gera deploy automático em produção
+### Key Architectural Benefits
+- **Loose Coupling:** Minimal dependencies between core layers.  
+- **High Testability:** Isolated business rules easy to run mocking abstractions on.  
+- **Maintainability:** Clear code organization making future expansions painless.  
+- **Scalability:** Optimized for high-throughput vertical and horizontal scaling.  
 
 ---
 
-## 🔐 Segurança
+## 🛠 Technology Stack
 
-- JWT com validação completa
-- Refresh Token com rotação e hash
-- Rate limiting
-- HTTPS obrigatório
-- Variáveis sensíveis via environment
-
----
-
-## 🧪 Testes
-
-- Testes de integração com PostgreSQL real
-- Testcontainers (ambiente isolado)
-- Execução automática via CI
+- **Runtime & Language:** .NET 8 (LTS) & C# 12
+- **Data Layer:** Entity Framework Core & PostgreSQL
+- **Orchestration:** Docker & Docker Compose
+- **Design Patterns:** MediatR (CQRS Wrapper)
+- **Logging & Diagnostics:** Serilog (Structured Logging)
+- **API Spec & Contracts:** Swagger / OpenAPI & ReDoc
+- **Traffic Control:** Built-In Rate Limiting Middleware
 
 ---
 
-## 🐳 Rodando localmente
+## ☁️ Production Cloud Infrastructure
 
-### 🔹 Com Docker
-
-Execute:
-
-    docker compose -f docker-compose.dev.yml up -d
-
-Acessos:
-
-- API: http://localhost:5000
-- Swagger: http://localhost:5000
-- PGAdmin: http://localhost:5050
+- **Compute:** AWS EC2 Virtual Machine instance hosting the container application.
+- **Data Store:** AWS RDS PostgreSQL (Fully managed cloud instance).
+- **Reverse Proxy:** NGINX Web Server routing encrypted network streams.
+- **SSL Certificates:** Secured HTTPS managed via automated Let's Encrypt workflows.
+- **Containerization:** Docker Engine for process and runtime environment isolation.
+- **DevOps Engines:** GitHub Actions powering continuous integration workflows.
 
 ---
 
-### 🔹 Sem Docker (modo desenvolvimento)
+## 🔄 CI/CD Automated Pipelines
 
-Execute:
+Fully automated multi-stage pipelines managed through GitHub Actions:
 
-    dotnet run
+[Code Push to Main] ──> Build & Test ──> Build Docker Image ──> Push to Docker Hub ──> SSH Deploy to AWS EC2
 
-Acessos:
-
-- HTTP: http://localhost:5280
-- HTTPS: https://localhost:7216
+👉 Every code commit merged directly into the `main` branch automatically triggers testing, builds the isolated artifact, and performs zero-downtime hotfixing live on production servers.
 
 ---
 
-## 📦 Diferenciais deste projeto
+## 🔐 Advanced Security Measures
 
-✔ Deploy real em produção (AWS)  
-✔ CI/CD completo automatizado  
-✔ Uso de banco gerenciado (RDS)  
-✔ Arquitetura profissional (Clean + CQRS)  
-✔ Segurança aplicada (JWT + Rate Limit)  
-
----
-
-## 📬 Contato
-
-📧 silviodias.ms@gmail.com
-💼 LinkedIn: https://linkedin.com/in/sdias2026
-💻 GitHub: https://github.com/sdias-code  
+- Comprehensive JWT validation checks (Issuer, Audience, Lifetime, and Cryptographic Key).
+- Secure Refresh Tokens implementing automatic rotation schemes and strict secure storage hashes.
+- Integrated request Rate Limiting to mitigate brute force attacks and resource starvation.
+- Mandatory system-wide transport encryption (Strict HTTPS redirection).
+- Externalized environment runtime parameter configurations protecting sensitive variables.
 
 ---
 
-## 📚 Licença
+## 🧪 Testing Strategies
 
-MIT © Silvio Dias Ferreira
+- High-fidelity **Integration Tests** connected to real database backends.
+- Ephemeral database instance lifecycle management powered by **Testcontainers**.
+- Mandatory automated unit execution incorporated directly within the GitHub Actions gateway.
+
+---
+
+## 🐳 Local Execution Guide
+
+### 🔹 Orchestrated Execution with Docker
+
+Spin up the entire application stack by executing:
+
+```bash
+docker compose -f docker-compose.dev.yml up -d
+```
+
+Available Local Core Links:
+- **Web API Entry:** http://localhost:5000
+- **Swagger Documentation:** http://localhost:5000/swagger
+- **PGAdmin Control Panel:** http://localhost:5050
+
+---
+
+### 🔹 Standard Local Native Execution (Development Mode)
+
+Boot up the native .NET development server using:
+
+```bash
+dotnet run
+```
+
+Available Access Ports:
+- **HTTP Entry Protocol:** http://localhost:5280
+- **Secured HTTPS Entry Protocol:** https://localhost:7216
+
+---
+
+## 📦 Key Technical Differentiators
+
+✔ **Live Production Cloud Deployment:** Provisioned and operational on live AWS architecture.  
+✔ **End-to-End CI/CD System:** 100% automated lifecycle flow from developer station to production.  
+✔ **Enterprise Data Management:** Uses highly available managed cloud infrastructure (AWS RDS).  
+✔ **Professional Design Architecture:** Combines Clean Architecture and CQRS for standard patterns.  
+✔ **Applied Product Security:** Enforces encrypted tokens, rotation, secure hashing, and rate mitigation.  
+
+---
+
+## 📬 Contact & Collaboration
+
+- 📧 **Email:** silviodias.ms@gmail.com
+- 💼 **LinkedIn:** [://linkedin.com](https://linkedin.com/in/sdias2026)
+- 💻 **GitHub:** [://github.com](https://github.com/sdias-code)  
+
+---
+
+## 📚 License
+
+This project is licensed under the terms of the MIT License © Silvio Dias 
